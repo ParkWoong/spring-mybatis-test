@@ -6,16 +6,20 @@ import io.github.parkwoong.demo.infra.entity.RequestLog;
 import io.github.parkwoong.demo.infra.repository.ApiRequestLogRepository;
 import io.github.parkwoong.demo.infra.repository.ClientBackendApiRepository;
 
+import lombok.RequiredArgsConstructor;
+
 import org.junit.jupiter.api.Test;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.jdbc.core.JdbcTemplate;
+import org.springframework.test.context.TestConstructor;
 
 @SpringBootTest
+@TestConstructor(autowireMode = TestConstructor.AutowireMode.ALL)
+@RequiredArgsConstructor
 class RepositoryTest {
-    @Autowired ApiRequestLogRepository logs;
-    @Autowired ClientBackendApiRepository routes;
-    @Autowired JdbcTemplate jdbc;
+    private final ApiRequestLogRepository logs;
+    private final ClientBackendApiRepository routes;
+    private final JdbcTemplate jdbc;
 
     @Test
     void originalInsertAndSelect() {

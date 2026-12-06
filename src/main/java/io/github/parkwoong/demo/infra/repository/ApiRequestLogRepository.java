@@ -4,13 +4,15 @@ import io.github.parkwoong.demo.infra.entity.RequestLog;
 import io.github.parkwoong.demo.infra.mapper.ApiRequestLogMapper;
 import io.github.parkwoong.demo.spec.util.LogUtils;
 
-import org.springframework.beans.factory.annotation.Autowired;
+import lombok.RequiredArgsConstructor;
+
 import org.springframework.stereotype.Repository;
 
 @Repository
+@RequiredArgsConstructor
 public class ApiRequestLogRepository {
 
-    @Autowired private ApiRequestLogMapper mapper;
+    private final ApiRequestLogMapper mapper;
 
     public int saveRequestHistory(RequestLog history) {
 
